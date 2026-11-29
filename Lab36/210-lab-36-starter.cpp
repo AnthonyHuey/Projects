@@ -3,12 +3,18 @@
 // 2. successfully create a BST from the records and output
 // 3. menu is functional.
 #include <iostream>
+#include <string>
 #include "IntBinaryTree.h"
 using namespace std;
 
 int main() 
 {
     
+    IntBinaryTree test;
+    test.insertNode("root");
+    test.insertNode("test1");
+    test.insertNode("test2");
+    test.displayInOrder();
 
     return 0;
 }
