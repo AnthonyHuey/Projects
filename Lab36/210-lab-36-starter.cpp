@@ -8,6 +8,11 @@
 #include "IntBinaryTree.h"
 using namespace std;
 
+void Menu();
+void Insert();
+void Search();
+void Remove();
+
 int main() 
 {
     IntBinaryTree codes;
@@ -19,12 +24,52 @@ int main()
         codes.insertNode(line);
     }
     fin.close();
-    codes.displayPostOrder();
-    if (codes.searchNode("xGgGjeSh"))
-        cout << "\nFound it!";
-    else
-        cout << "\nNot found...";
-    return 0;
+    
+    int choice = 1;
+    while (choice != 0)
+    {
+        Menu();
+        cout << "Enter your choice: ";
+        cin >> choice;
+        switch (choice)
+        {
+            case 1:
+                
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                codes.displayInOrder();
+                break;
+            case 5:
+                codes.displayPostOrder();
+                break;
+            case 6:
+                codes.displayPreOrder();
+                break;
+            case 0:
+                cout << "\nGoodbye!";
+                choice = 0;
+                break;
+            defualt:
+                cout << "Invalid Selection";
+                break;
+
+        }
+    }
+}
+
+void Menu()
+{
+    cout << "1. Insert a Node" << endl
+         << "2. Search for a Node" << endl
+         << "3. Remove a Node" << endl
+         << "4. Display in order" << endl
+         << "5. Display preoder" << endl
+         << "6. Display postorder" << endl
+         << "0. EXIT" << endl;
 }
 
 /*
