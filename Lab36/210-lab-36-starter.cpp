@@ -8,16 +8,13 @@
 #include "IntBinaryTree.h"
 using namespace std;
 
-void Menu();
-void Insert();
-void Search();
-void Remove();
+void Menu(); // cout with all the menu options.
 
 int main() 
 {
     IntBinaryTree codes;
     ifstream fin ("codes.txt");
-    while (fin.good())
+    while (fin.good()) // while there are still line instert them into tree
     {   
         string line;
         getline(fin, line);
@@ -25,20 +22,33 @@ int main()
     }
     fin.close();
     
-    int choice = 1;
+    int choice = 1; // for menu navigation
     while (choice != 0)
     {
+        string input; // for the user string input/selection
         Menu();
         cout << "Enter your choice: ";
         cin >> choice;
+        cin.ignore();
         switch (choice)
         {
             case 1:
-                
+                cout << "What are you inserting: ";
+                getline(cin, input);
+                codes.insertNode(input);
                 break;
             case 2:
+                cout << "What are you searching for: ";
+                getline(cin, input);
+                if (codes.searchNode(input))
+                    cout << "Found!" << endl;
+                else 
+                    cout << "Not found..." << endl;
                 break;
             case 3:
+                cout << "What are you removing: ";
+                getline(cin, input);
+                codes.remove(input);
                 break;
             case 4:
                 codes.displayInOrder();
@@ -50,13 +60,12 @@ int main()
                 codes.displayPreOrder();
                 break;
             case 0:
-                cout << "\nGoodbye!";
+                cout << "Goodbye!";
                 choice = 0;
                 break;
-            defualt:
-                cout << "Invalid Selection";
+            default:
+                cout << "Invalid Selection" << endl;
                 break;
-
         }
     }
 }
