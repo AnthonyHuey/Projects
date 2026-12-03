@@ -7,30 +7,31 @@
 #include <fstream>
 using namespace std;
 
-int sum_ascii(string);
+int gen_hash_index(string);
 
 int main() 
 {
-    int sum = 0;
-    ifstream fin ("data.txt");
+    map<int, list<string>> table;
+
+    int hash;
+    ifstream fin ("data.txt"); // should add file verification later, if(fin.good)
     while (fin.good()) // while there are still lines
     {   
         string line;
         getline(fin, line);
-        sum += sum_ascii(line);
+        hash = gen_hash_index(line);
+        table[hash].push_back(line); // at 'hash' insert 'line'
     }
     fin.close();
 
-    cout << sum << endl;
     return 0;
 }
 
-int sum_ascii(string value) // loops through the string getting ascii value
+int gen_hash_index(string value) // loops through the string getting ascii value
 {
     int total = 0;
     for (int i = 0; i < value.size(); i++)
     {
-        //cout << value[i] << " = " << (int) value[i] << endl;
         total += (int) value[i];
     }
     return total;
