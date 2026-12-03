@@ -5,6 +5,8 @@
 
 #include <iostream>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
 int gen_hash_index(string);
@@ -13,14 +15,14 @@ int main()
 {
     map<int, list<string>> table;
 
-    int hash;
+    int index;
     ifstream fin ("data.txt"); // should add file verification later, if(fin.good)
     while (fin.good()) // while there are still lines
     {   
         string line;
         getline(fin, line);
-        hash = gen_hash_index(line);
-        table[hash].push_back(line); // at 'hash' insert 'line'
+        index = gen_hash_index(line);
+        table[index].push_back(line); // at 'hash' insert 'line'
     }
     fin.close();
 
