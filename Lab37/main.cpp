@@ -26,9 +26,14 @@ int main()
         hash_table[index].push_back(line); // at 'hash' insert 'line'
     }
     fin.close();
-
+  
     for (const auto& pair : hash_table)
-        cout << pair.first << ": " << endl;
+    {
+        cout << endl;
+        cout << pair.first << ": ";
+        for (const auto& line : pair.second)
+            cout << line;
+    }
 
     return 0;
 }
