@@ -15,31 +15,45 @@ int gen_hash_index(string);
 int main() 
 {
     map<int, list<string>> hash_table;
-
     int index;
-    ifstream fin ("data.txt"); // should add file verification later, if(fin.good)
-    while (fin.good()) // while there are still lines
-    {   
-        string line;
-        getline(fin, line);
-        index = gen_hash_index(line);
-        hash_table[index].push_back(line); // at 'hash' insert 'line'
+
+    ifstream fin ("data.txt"); 
+    if (fin.good())
+    {
+        while (fin.good()) // while there are still lines
+        {   
+            string line;
+            getline(fin, line);
+            index = gen_hash_index(line);
+            hash_table[index].push_back(line); // at 'index' insert 'line'
+        }
     }
+    else
+        cout << "File not found...";
     fin.close();
-  
     for (const auto& pair : hash_table)
     {
-        cout << endl;
+        int count = 0;
+        cout << endl << endl;
         cout << pair.first << ": ";
         for (const auto& line : pair.second)
-            cout << line;
-    }
-
+        {
+            if (count == 100) // limit to the first 100 entries per map
+                break; 
+            cout << line << " ";
+            count++;
+        }
+    } 
     return 0;
+    /*went with only 100 entries per map, was a toss up between that or limiting
+    it to just the first 100 maps, but displaying all the codes for those maps.
+    both kinda suck for displaying to console, this one looks the best to me.
+    don't think it really matters, it's the same lines of code just placed differently
+    */
 }
 
 int gen_hash_index(string value) // loops through the string getting ascii value
-{
+{                               // then adding its value to total
     int total = 0;
     for (int i = 0; i < value.size(); i++)
     {
@@ -48,27 +62,5 @@ int gen_hash_index(string value) // loops through the string getting ascii value
     return total;
 }
 
-/*
-These targets are present in the dataset and can be used for testing:
-536B9DFC93AF
-1DA9D64D02A0
-666D109AA22E
-E1D2665B21EA
-*/
-
-/*
-char a = 'A';
-cout << a << endl;
-cout << (int) a << endl;
-int b = 66;
-cout << b << endl;
-cout << (char) b << endl;
-
-string test = "536B9DFC93AF";
-cout << test << endl;
-
-int sum = sum_ascii(test);
-cout << sum << endl;
-*/
 
     
