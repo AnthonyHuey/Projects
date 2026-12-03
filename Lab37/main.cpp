@@ -6,6 +6,8 @@
 #include <iostream>
 using namespace std;
 
+int sum_ascii(string);
+
 int main() 
 {
     char a = 'A';
@@ -15,13 +17,25 @@ int main()
     cout << b << endl;
     cout << (char) b << endl;
 
-    string test = "AB";
+    string test = "536B9DFC93AF";
     cout << test << endl;
-    cout << (int) test[0] << endl;
-    cout << (int) test[1] << endl;
+
+    int sum = sum_ascii(test);
+    cout << sum << endl;
+    
     return 0;
 }
 
+int sum_ascii(string value) // loops through the string getting ascii value and saving it to total
+{
+    int total = 0;
+    for (int i = 0; i < value.size(); i++)
+    {
+        cout << value[i] << " = " << (int) value[i] << endl;
+        total += (int) value[i];
+    }
+    return total;
+}
 /*
 These targets are present in the dataset and can be used for testing:
 536B9DFC93AF
