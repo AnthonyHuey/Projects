@@ -8,12 +8,13 @@
 #include <map>
 #include <list>
 using namespace std;
+const int MAX = 100;
 
 int gen_hash_index(string);
 
 int main() 
 {
-    map<int, list<string>> table;
+    map<int, list<string>> hash_table;
 
     int index;
     ifstream fin ("data.txt"); // should add file verification later, if(fin.good)
@@ -22,9 +23,12 @@ int main()
         string line;
         getline(fin, line);
         index = gen_hash_index(line);
-        table[index].push_back(line); // at 'hash' insert 'line'
+        hash_table[index].push_back(line); // at 'hash' insert 'line'
     }
     fin.close();
+
+    for (const auto& pair : hash_table)
+        cout << pair.first << ": " << endl;
 
     return 0;
 }
