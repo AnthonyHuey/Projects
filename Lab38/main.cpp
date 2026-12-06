@@ -12,6 +12,12 @@ const int MAX = 100;
 
 int gen_hash_index(string);
 
+void displayTable(map<int, list<string>>);
+void searchTable(map<int, list<string>>&);
+void addTable(map<int, list<string>>&);
+void removeTable(map<int, list<string>>&);
+void modifyTable(map<int, list<string>>&);
+
 int main() 
 {
     map<int, list<string>> hash_table;
@@ -31,19 +37,47 @@ int main()
     else
         cout << "File not found...";
     fin.close();
-    for (const auto& pair : hash_table)
+
+    int choice = 1;
+    while (choice != 0)
     {
-        int count = 0;
-        cout << endl << endl;
-        cout << pair.first << ": ";
-        for (const auto& line : pair.second)
+        cout << "\n-----Menu-----"
+             << "\n[1] Display Entries"
+             << "\n[2] Search for key"
+             << "\n[3] Add a key"
+             << "\n[4] Remove a key"
+             << "\n[5] Modify a kay"
+             << "\n[0] EXIT"
+             << "\nChoose: ";
+        cin >> choice;
+        
+        switch (choice)
         {
-            if (count == 100) // limit to the first 100 entries per map
-                break; 
-            cout << line << " ";
-            count++;
+            case 1:
+                displayTable(hash_table);
+                break;
+            case 2:
+                searchTable(hash_table);
+                break;
+            case 3:
+                addTable(hash_table);
+                break;
+            case 4:
+                removeTable(hash_table);
+                break;
+            case 5:
+                modifyTable(hash_table);
+                break;
+            case 0:
+                cout << "Goodybye!";
+                break;
+            default:
+                cout << "Invalid selection";
+                break;
         }
-    } 
+    }
+   
+     
     return 0;
     /*went with only 100 entries per map, was a toss up between that or limiting
     it to just the first 100 maps, but displaying all the codes for those maps.
@@ -60,6 +94,43 @@ int gen_hash_index(string value) // loops through the string getting ascii value
         total += (int) value[i];
     }
     return total;
+}
+
+void displayTable(map<int, list<string>> table)
+{
+ for (const auto& pair : table)
+    {
+        int count = 0;
+        cout << endl << endl;
+        cout << pair.first << ": ";
+        for (const auto& line : pair.second)
+        {
+            if (count == 5) // limit to the first 100 entries per map
+                break; 
+            cout << line << " ";
+            count++;
+        }
+    }
+}
+
+void searchTable(map<int, list<string>>& table)
+{
+
+}
+
+void addTable(map<int, list<string>>& table)
+{
+
+}
+
+void removeTable(map<int, list<string>>& table)
+{
+
+}
+
+void modifyTable(map<int, list<string>>& table)
+{
+
 }
 
 
