@@ -13,7 +13,7 @@ const int MAX = 100;
 int gen_hash_index(string);
 
 void displayTable(map<int, list<string>>);
-void searchTable(map<int, list<string>>&);
+bool searchTable(map<int, list<string>>);
 void addTable(map<int, list<string>>&);
 void removeTable(map<int, list<string>>&);
 void modifyTable(map<int, list<string>>&);
@@ -57,7 +57,10 @@ int main()
                 displayTable(hash_table);
                 break;
             case 2:
-                searchTable(hash_table);
+                if(searchTable(hash_table))
+                    cout << "Found!";
+                else
+                    cout << "Not found...";
                 break;
             case 3:
                 addTable(hash_table);
@@ -98,7 +101,7 @@ int gen_hash_index(string value) // loops through the string getting ascii value
 
 void displayTable(map<int, list<string>> table)
 {
- for (const auto& pair : table)
+    for (const auto& pair : table)
     {
         int count = 0;
         cout << endl << endl;
@@ -113,8 +116,14 @@ void displayTable(map<int, list<string>> table)
     }
 }
 
-void searchTable(map<int, list<string>>& table)
+bool searchTable(map<int, list<string>> table)
 {
+    string find;
+    cout << "What key do you want to search for: "
+    getline(cin, find);
+
+    
+
 
 }
 
