@@ -13,7 +13,7 @@ const int MAX = 100;
 int gen_hash_index(string);
 
 void displayTable(map<int, list<string>>);
-bool searchTable(const map<int, list<string>>);
+bool searchTable(const map<int, list<string>>, string);
 void addTable(map<int, list<string>>&);
 void removeTable(map<int, list<string>>&);
 void modifyTable(map<int, list<string>>&);
@@ -58,7 +58,10 @@ int main()
                 displayTable(hash_table);
                 break;
             case 2:
-                if(searchTable(hash_table))
+                string find;
+                cout << "What key do you want to search for: ";
+                getline(cin, find);
+                if(searchTable(hash_table, find))
                     cout << "Found!";
                 else
                     cout << "Not found...";
@@ -117,12 +120,8 @@ void displayTable(map<int, list<string>> table)
     }
 }
 
-bool searchTable(const map<int, list<string>> table)
+bool searchTable(const map<int, list<string>> table, string find)
 {
-    string find;
-    cout << "What key do you want to search for: ";
-    getline(cin, find);
-    
     int index = gen_hash_index(find);
     auto it = table.find(index);
 
@@ -130,12 +129,12 @@ bool searchTable(const map<int, list<string>> table)
         return false;
 
     list<string> bucket = it->second; // creating a list to search
-     for (const string s : bucket) // find key
-     {
+    for (const string s : bucket) // find key
+    {
         if (s == find)
             return true;
-     }
-     return false;
+    }
+    return false;
 }
 
 void addTable(map<int, list<string>>& table)
@@ -152,7 +151,22 @@ void addTable(map<int, list<string>>& table)
 
 void removeTable(map<int, list<string>>& table)
 {
-    string
+    string line;
+    cout << "What key do you wish to remove: "
+    getline(cin, line);
+
+    if(!searchTable(table, line))
+    {
+        cout << "Not found in table...";
+        return;
+    }
+    int index = gen_hash_index(line);
+    auto it = table.find(index);
+
+    list <string>& bucket = it->second;
+    
+
+
 }
 
 void modifyTable(map<int, list<string>>& table)
