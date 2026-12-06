@@ -16,7 +16,7 @@ int gen_hash_index(string);
 void displayTable(const map<int, list<string>>);
 bool searchTable(const map<int, list<string>>, string);
 void addTable(map<int, list<string>>&, string);
-void removeTable(map<int, list<string>>&, string);
+bool removeTable(map<int, list<string>>&, string);
 void modifyTable(map<int, list<string>>&, string);
 
 int main() 
@@ -83,8 +83,8 @@ int main()
                 string line;
                 cout << "What key do you wish to remove: ";
                 getline(cin, line);
-                removeTable(hash_table, line);
-                cout << "Removed!";
+                if (removeTable(hash_table, line))
+                    cout << "Removed!";
                 break;
             }
             case 5:
@@ -107,11 +107,6 @@ int main()
    
      
     return 0;
-    /*went with only 100 entries per map, was a toss up between that or limiting
-    it to just the first 100 maps, but displaying all the codes for those maps.
-    both kinda suck for displaying to console, this one looks the best to me.
-    don't think it really matters, it's the same lines of code just placed differently
-    */
 }
 
 int gen_hash_index(string value) // loops through the string getting ascii value
@@ -133,7 +128,7 @@ void displayTable(const map<int, list<string>> table)
         cout << pair.first << ": ";
         for (const auto& line : pair.second)
         {
-            if (count == 5) // limit to the first 100 entries per map
+            if (count == 100) // limit to the first 100 entries per map
                 break; 
             cout << line << " ";
             count++;
@@ -164,12 +159,12 @@ void addTable(map<int, list<string>>& table, string line)
     table[index].push_back(line);
 }
 
-void removeTable(map<int, list<string>>& table, string line)
+bool removeTable(map<int, list<string>>& table, string line)
 {
     if(!searchTable(table, line)) // check if that key is even there
     {
         cout << "Not found...";
-        return;
+        return false;
     }
     int index = gen_hash_index(line);
     auto it = table.find(index);
@@ -177,6 +172,11 @@ void removeTable(map<int, list<string>>& table, string line)
     list <string>& bucket = it->second; // create the list to search
     auto pos = find(bucket.begin(), bucket.end(), line); // find position of key
     bucket.erase(pos); // remove at that position
+
+    if (bucket.empty()) // remove that bucket if it's empty;
+        table.erase(it);
+    
+    return true;
 }
 
 void modifyTable(map<int, list<string>>& table, string line)
