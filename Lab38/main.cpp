@@ -7,16 +7,17 @@
 #include <fstream>
 #include <map>
 #include <list>
+#include <algorithm>
 using namespace std;
 const int MAX = 100;
 
 int gen_hash_index(string);
 
-void displayTable(map<int, list<string>>);
+void displayTable(const map<int, list<string>>);
 bool searchTable(const map<int, list<string>>, string);
-void addTable(map<int, list<string>>&);
-void removeTable(map<int, list<string>>&);
-void modifyTable(map<int, list<string>>&);
+void addTable(map<int, list<string>>&, string);
+void removeTable(map<int, list<string>>&, string);
+void modifyTable(map<int, list<string>>&, string);
 
 int main() 
 {
@@ -58,23 +59,40 @@ int main()
                 displayTable(hash_table);
                 break;
             case 2:
-                string find;
+            {
+                string line;
                 cout << "What key do you want to search for: ";
-                getline(cin, find);
-                if(searchTable(hash_table, find))
+                getline(cin, line);
+                if(searchTable(hash_table, line))
                     cout << "Found!";
                 else
                     cout << "Not found...";
                 break;
+            }
             case 3:
+            {
+                string line;
+                cout << "What key do you wish to add: ";
+                getline(cin, line);
                 addTable(hash_table);
                 break;
+            }
             case 4:
+            {
+                string line;
+                cout << "What key do you wish to remove: ";
+                getline(cin, line);
                 removeTable(hash_table);
                 break;
+            }
             case 5:
-                modifyTable(hash_table);
+            {
+                string line;
+                cout << "What key do you wish to modify: ";
+                getline(cin, line);
+                modifyTable(hash_table, line);
                 break;
+            }
             case 0:
                 cout << "Goodybye!";
                 break;
@@ -103,7 +121,7 @@ int gen_hash_index(string value) // loops through the string getting ascii value
     return total;
 }
 
-void displayTable(map<int, list<string>> table)
+void displayTable(const map<int, list<string>> table)
 {
     for (const auto& pair : table)
     {
@@ -120,9 +138,9 @@ void displayTable(map<int, list<string>> table)
     }
 }
 
-bool searchTable(const map<int, list<string>> table, string find)
+bool searchTable(const map<int, list<string>> table, string line)
 {
-    int index = gen_hash_index(find);
+    int index = gen_hash_index(line);
     auto it = table.find(index);
 
     if (it == table.end()) // couldn't find the bucket with the key
@@ -131,47 +149,43 @@ bool searchTable(const map<int, list<string>> table, string find)
     list<string> bucket = it->second; // creating a list to search
     for (const string s : bucket) // find key
     {
-        if (s == find)
+        if (s == line)
             return true;
     }
     return false;
 }
 
-void addTable(map<int, list<string>>& table)
+void addTable(map<int, list<string>>& table, string line)
 {
-    string line;
-    cout << "What key do you wish to add: ";
-    getline(cin, line);
-
     int index = gen_hash_index(line);
     table[index].push_back(line);
     cout << "Added!";
-    
 }
 
-void removeTable(map<int, list<string>>& table)
+void removeTable(map<int, list<string>>& table, string line)
 {
-    string line;
-    cout << "What key do you wish to remove: "
-    getline(cin, line);
-
-    if(!searchTable(table, line))
+    if(!searchTable(table, line)) // check if that key is even there
     {
-        cout << "Not found in table...";
+        cout << "Not found...";
         return;
     }
     int index = gen_hash_index(line);
     auto it = table.find(index);
 
-    list <string>& bucket = it->second;
-    
-
-
+    list <string>& bucket = it->second; // create the list to search
+    auto pos = find(bucket.begin(), bucket.end(), line); // find position of key
+    bucket.erase(pos); // remove at that position
+    cout << "Removed!";
 }
 
-void modifyTable(map<int, list<string>>& table)
+void modifyTable(map<int, list<string>>& table, string line)
 {
-
+    if(!searchTable(table, line))
+    {
+        cout << "Not found...";
+        return;
+    }
+    cout << "Change into what?"
 }
 
 
