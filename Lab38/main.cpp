@@ -74,7 +74,8 @@ int main()
                 string line;
                 cout << "What key do you wish to add: ";
                 getline(cin, line);
-                addTable(hash_table);
+                addTable(hash_table, line);
+                cout << "Added!";
                 break;
             }
             case 4:
@@ -82,7 +83,8 @@ int main()
                 string line;
                 cout << "What key do you wish to remove: ";
                 getline(cin, line);
-                removeTable(hash_table);
+                removeTable(hash_table, line);
+                cout << "Removed!";
                 break;
             }
             case 5:
@@ -91,6 +93,7 @@ int main()
                 cout << "What key do you wish to modify: ";
                 getline(cin, line);
                 modifyTable(hash_table, line);
+                cout << "Modified!";
                 break;
             }
             case 0:
@@ -159,7 +162,6 @@ void addTable(map<int, list<string>>& table, string line)
 {
     int index = gen_hash_index(line);
     table[index].push_back(line);
-    cout << "Added!";
 }
 
 void removeTable(map<int, list<string>>& table, string line)
@@ -175,7 +177,6 @@ void removeTable(map<int, list<string>>& table, string line)
     list <string>& bucket = it->second; // create the list to search
     auto pos = find(bucket.begin(), bucket.end(), line); // find position of key
     bucket.erase(pos); // remove at that position
-    cout << "Removed!";
 }
 
 void modifyTable(map<int, list<string>>& table, string line)
@@ -185,7 +186,12 @@ void modifyTable(map<int, list<string>>& table, string line)
         cout << "Not found...";
         return;
     }
-    cout << "Change into what?"
+    string change;
+    cout << "Change into what: ";
+    getline(cin, change);
+
+    removeTable(table, line);
+    addTable(table, change);
 }
 
 
