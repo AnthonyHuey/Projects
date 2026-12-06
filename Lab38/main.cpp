@@ -140,12 +140,19 @@ bool searchTable(const map<int, list<string>> table)
 
 void addTable(map<int, list<string>>& table)
 {
+    string line;
+    cout << "What key do you wish to add: ";
+    getline(cin, line);
 
+    int index = gen_hash_index(line);
+    table[index].push_back(line);
+    cout << "Added!";
+    
 }
 
 void removeTable(map<int, list<string>>& table)
 {
-
+    string
 }
 
 void modifyTable(map<int, list<string>>& table)
