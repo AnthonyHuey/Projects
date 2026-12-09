@@ -2,6 +2,10 @@
 // item inventory
 //  - hold items in a vector
 //  - items class will have string name, int quantity, string rarity
+#include <vector>
+#include <map>
+#include <iostream>
+#include <string>
 
 using namespace std;
 
@@ -26,11 +30,18 @@ class Item
     void setName(string n) { name = n;  }
     void setRarity(string r) { rarity = r; }
     void setQuantity(int q) { quantity = q }    
-
 }
+const int N_MAX = 20, R_MAX = 4, Q_MAX = 50;
 
 int main()
 {
+    vector <string> names = {"Assembler", "Constructor", "Foundry", "Drill", 
+    "Smelter", "Centrifuge", "Boiler", "Furnace", "Pumpjack", "Refinery", 
+    "Pump", "Accumulator", "Substation", "Radar", "Turret", "Lab", "Roboport"
+ "Inserter", "Tank", "Turbine"};
+    vector <string> rare = {"Common", "Uncommon", "Rare", "Legendary"};
+    
+
 
     return 0;
 }
