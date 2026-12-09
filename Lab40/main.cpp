@@ -16,7 +16,7 @@ class Item
         string rarity;
         int quantity;
     public:
-        item(string n, string r, int q) //construct
+        Item(string n, string r, int q) //construct
         {
             name = n;
             rarity = r;
@@ -38,14 +38,15 @@ int main()
     srand(time(0));
     vector <string> names = {"Assembler", "Constructor", "Foundry", "Drill", 
     "Smelter", "Centrifuge", "Boiler", "Furnace", "Pumpjack", "Refinery", 
-    "Pump", "Accumulator", "Substation", "Radar", "Turret", "Lab", "Roboport"
- "Inserter", "Tank", "Turbine"};
+    "Pump", "Accumulator", "Substation", "Radar", "Turret", "Lab", "Roboport",
+    "Inserter", "Tank", "Turbine"};
     vector <string> rare = {"Common", "Uncommon", "Rare", "Legendary"};
     
     vector <Item> inventory;
 
     for (int i = 0; i < SLOTS; i++ ) // fill the inventory with "SLOTS" amount of items
-        inventory[i].(names[rand()%N_MAX], rare[rand()%R_MAX], rand()%Q_MAX); // using rand to randomize it a bit
+        inventory.push_back(Item(names[rand() % N_MAX], rare[rand() % R_MAX], 
+                                                        rand() % Q_MAX + 1));
     for (int i = 0; i < inventory.size(); i++)
     {
         cout << "Name: " << inventory[i].getName() << endl
