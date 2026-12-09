@@ -47,33 +47,37 @@ int main()
     "Inserter", "Tank", "Turbine"};
     vector <string> rare = {"Common", "Uncommon", "Rare", "Legendary"};
     
-    vector <Item> inventory;
+    vector <Item> inventory; // this currently stores Items, might change this to the hash ID's later, works for now.
 
     for (int i = 0; i < SLOTS; i++ ) // fill the inventory with "SLOTS" amount of items
         inventory.push_back(Item(names[rand() % N_MAX], rare[rand() % R_MAX], 
-                                                        rand() % Q_MAX + 1));
-    for (int i = 0; i < inventory.size(); i++)
-    {
-        cout << "Name: " << inventory[i].getName() << endl
-             << "Rarity: " << inventory[i].getRarity() << endl
-             << "Quantity: " << inventory[i].getQuantity() << endl;
-    }
-
+                                                     rand() % Q_MAX + 1));
     int choice = 1;
     while (choice != 0)
     {
         choice =  Menu();
         switch (choice)
         {
-            case 1: // TODO, will use a crafting QUEUE to add items over time.
-            case 2: 
-
+            case 1: // CRAFT/ADD - TODO, will use a "crafting" QUEUE to add items over time.
+                cout << "coming soon" << endl;
                 break;
-            case 3:
-
+            case 2: // DROP/DELETE - TODO, I'll make this with the QUEUE or STACK
+                cout << "coming soon" << endl;
                 break;
-            case 4: // TODO, when i set up the hash ID i can do this.
-            case 5: // UNDO, will do later when i make the stack.
+            case 3: // Display Items
+                showInventory(inventory);
+                break;
+            case 4: // DISPLAY ID - TODO, when i set up the hash ID i can do this.
+                cout << "coming soon" << endl;
+                break;
+            case 5: // UNDO - TODO, will do later when i make the stack.
+                cout << "coming soon" << endl;
+                break;
+            case 0:
+                cout << "Goodbye!";
+                break;
+            default:
+                cout << "Invalid" << endl;
         }
         
     }
@@ -91,7 +95,7 @@ int main()
 int Menu()
 {
     int choice;
-    cout << "----- MENU -----"
+    cout << "----- MENU -----"      << endl
          << "[1] Craft an Item"     << endl
          << "[2] Drop an Item"      << endl
          << "[3] Show Inventory"    << endl
@@ -113,7 +117,7 @@ void showInventory(vector<Item> inventory)
     }
 }
 
-void dropItem(vector<Item>& inven)
+void dropItem(vector<Item>& inventory)
 {
 
 }
