@@ -7,7 +7,6 @@
 #include <iostream>
 #include <string>
 #include <map>
-#include <list>
 #include <queue>
 
 using namespace std;
@@ -67,9 +66,6 @@ int main()
         item_hash[ID].push_back(names[i]);
     }
     queue <int> craft; // takes item id,
-    
-    //string name = item_hash.find(40);
-    //cout << name << endl;
 
     int choice = 1;
     int time = 0; // simulate time for a crafting queue
@@ -79,7 +75,11 @@ int main()
         switch (choice)
         {
             case 1: // CRAFT/ADD - TODO, will use a "crafting" QUEUE to add items over time.
+                int total;
                 showHash(item_hash);
+                cout << "How Many items do you want to craft: "
+                cin >> total;
+                for (int i = 0: i < total; i++)
                 //inventory.push_back(craftItem(item_hash));
                 break;
             case 2: // DROP/DELETE - TODO, I'll make this with the QUEUE or STACK
@@ -157,17 +157,24 @@ void showHash(map<int, vector<string>> items)
 
 }
 
-/*
-Item craftItem(map<int, list<string>> items)
+queue<int> craftQueue(map<int, vector<string>> items)
 {
-    int choice;
+    int ID;
     cout << "Enter the ID of the item you wish to craft: ";
-    cin >> choice;
-    
-    Item cItem = { items[choice], rare[rand() % R_MAX], 1 ;}
+    cin >> ID;
+    int total;
+    cout << endl << "How many do you want to craft: "
+    cin >> total;
+
+
+}
+
+Item craftItem(map<int, vector<string>> items, int ID , int total)
+{
+    Item cItem = {items.at(ID)[0], rare[rand() % R_MAX], total};
     return cItem;
 }
-*/
+
 void displayQueue(queue <int> craft)
 {
 
