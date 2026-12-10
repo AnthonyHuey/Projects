@@ -59,7 +59,7 @@ int main()
         inventory.push_back(Item(names[rand() % N_MAX], rare[rand() % R_MAX], 
                                                      rand() % Q_MAX + 1));
 
-    map <int, vector<string>> item_hash; // gen the item hash, we'll use this for adding new/ removing items later
+    map <int, vector<string>> item_hash; // gen the item hash, we'll use this for adding/removing items later
     for (int i = 0; i < names.size(); i++)
     {
         int ID = hashItem(names[i]);
@@ -70,18 +70,16 @@ int main()
     int choice = 1;
     while (choice != 0)
     {
-        if (!craft.empty()) // if items are in queue, create them then pop.
+        if (!craft.empty()) // if items are in queue, create one then pop.
         {
             inventory.push_back(craftItem(item_hash, craft.front()));
             craft.pop();
-            if (!craft.empty())
-                displayQueue(craft, item_hash);
         }
 
         choice =  Menu();
         switch (choice)
         {
-            case 1: // CRAFT/ADD - TODO, will use a "crafting" QUEUE to add items over time.
+            case 1: // Add to crafting QUEUE
             {
                 int total;
                 cout << "How Many items do you want to craft: ";
@@ -101,11 +99,17 @@ int main()
             case 2: // DROP/DELETE - TODO, I'll make this with the QUEUE or STACK
                 cout << "coming soon" << endl;
                 break;
-            case 3: // Display Items
+            case 3: // Display ITEMS
                 showItem(inventory);
                 break;
             case 4: // UNDO - TODO, will do later when i make the stack.
                 cout << "coming soon" << endl;
+                break;
+            case 5: // Display Queue
+                if (!craft.empty())
+                    displayQueue(craft, item_hash);
+                else
+                    cout << "Nothing in queue!" << endl;
                 break;
             case 0:
                 cout << "Goodbye!";
@@ -128,17 +132,18 @@ int main()
 int Menu()
 {
     int choice;
-    cout << "----- MENU -----"      << endl
-         << "[1] Craft an Item"     << endl
-         << "[2] Drop an Item"      << endl
-         << "[3] Show Inventory"    << endl
-         << "[4] Undo"              << endl
-         << "[0] EXIT"              << endl;
+    cout << "----- MENU -----"              << endl
+         << "[1] Add Item to crafting queue"<< endl
+         << "[2] Drop an Item"              << endl
+         << "[3] Show Inventory"            << endl
+         << "[4] Undo"                      << endl
+         << "[5] Display crafting queue"    << endl
+         << "[0] EXIT"                      << endl;
     cout << "Your choice: ";
     cin >> choice;
     return choice;
 }
-
+// generates a hash ID for the Items.
 int hashItem(string value)
 {
         int total = 0;
@@ -148,7 +153,7 @@ int hashItem(string value)
     }
     return total;
 }
-
+// shows all the items, their quantity and rarity
 void showItem(vector<Item> inventory)
 {
     for (int i = 0; i < inventory.size(); i++)
@@ -158,7 +163,7 @@ void showItem(vector<Item> inventory)
              << "Quantity: " << inventory[i].getQuantity() << endl;
     }
 }
-
+// for showing the item ID's before the crafting queue ask for them
 void showHash(map<int, vector<string>> items)
 {
     cout << "[ID] ITEM " << endl;
@@ -171,18 +176,19 @@ void showHash(map<int, vector<string>> items)
     }
 
 }
-
-Item craftItem(map<int, vector<string>> items, int ID)
+// Asks how many to craft, generates a rarity, then checks the name at that ID
+// i know all my ID's are unique so this works for now.
+Item craftItem(map<int, vector<string>> items, int ID) 
 {
     int total;
     cout << endl << "How many " << items.at(ID)[0] << "'s do you want to craft: ";
     cin >> total;
-    string rareity = rare[rand() % R_MAX];
-    Item cItem = {items.at(ID)[0], rareity, total};
-    cout << "Crafted " << total << " " << rareity << " " << items.at(ID)[0] << endl;
+    string rarity = rare[rand() % R_MAX];
+    Item cItem = {items.at(ID)[0], rarity, total};
+    cout << "Crafted " << total << " " << rarity << " " << items.at(ID)[0] << endl;
     return cItem;
 }
-
+// prints out the crafting queue, ID and item name.
 void displayQueue(queue<int> craft, map<int, vector<string>> items)
 {
     cout << "Crafting Queue" << endl;
