@@ -1,0 +1,125 @@
+// Anthony Huey - 12/9/2026 - COSMC 210 - Lab 40 Practical
+// item inventory
+//  Hash
+//  Queue
+#include <vector>
+#include <map>
+#include <iostream>
+#include <string>
+#include <map>
+
+using namespace std;
+
+class Item
+{
+    private:
+        string name;
+        string rarity;
+        int quantity;
+    public:
+        Item(string n, string r, int q) //construct
+        {
+            name = n;
+            rarity = r;
+            quantity = q;
+        }
+    // set/get
+    string getName() const { return name; }
+    string getRarity() const { return rarity; }
+    int getQuantity() const { return quantity; }
+
+    void setName(string n) { name = n;  }
+    void setRarity(string r) { rarity = r; }
+    void setQuantity(int q) { quantity = q; }    
+};
+
+int Menu(); // display for the menu
+void showInventory(vector<Item>);
+void dropItem(vector<Item>&);
+
+const int N_MAX = 20, R_MAX = 4, Q_MAX = 50, SLOTS = 25;
+
+int main()
+{
+    srand(time(0));
+    vector <string> names = {"Assembler", "Constructor", "Foundry", "Drill", 
+    "Smelter", "Centrifuge", "Boiler", "Furnace", "Pumpjack", "Refinery", 
+    "Pump", "Accumulator", "Substation", "Radar", "Turret", "Lab", "Roboport",
+    "Inserter", "Tank", "Turbine"};
+    vector <string> rare = {"Common", "Uncommon", "Rare", "Legendary"};
+
+    map <int, Item> item_hash;
+    vector <Item> inventory; // this currently stores Items, might change this to the hash ID's later, works for now.
+
+    for (int i = 0; i < SLOTS; i++ ) // fill the inventory with "SLOTS" amount of items
+        inventory.push_back(Item(names[rand() % N_MAX], rare[rand() % R_MAX], 
+                                                     rand() % Q_MAX + 1));
+    int choice = 1;
+    while (choice != 0)
+    {
+        choice =  Menu();
+        switch (choice)
+        {
+            case 1: // CRAFT/ADD - TODO, will use a "crafting" QUEUE to add items over time.
+                cout << "coming soon" << endl;
+                break;
+            case 2: // DROP/DELETE - TODO, I'll make this with the QUEUE or STACK
+                cout << "coming soon" << endl;
+                break;
+            case 3: // Display Items
+                showInventory(inventory);
+                break;
+            case 4: // DISPLAY ID - TODO, when i set up the hash ID i can do this.
+                cout << "coming soon" << endl;
+                break;
+            case 5: // UNDO - TODO, will do later when i make the stack.
+                cout << "coming soon" << endl;
+                break;
+            case 0:
+                cout << "Goodbye!";
+                break;
+            default:
+                cout << "Invalid" << endl;
+        }
+        
+    }
+
+/*
+        TO DO
+    - HASH ID, and then a func to display them.
+    - QUEUE, for Crafting/adding items
+    - STACK, to undo
+    - clean up the inventory display and or combine it with the ID display
+*/
+    return 0;
+}
+
+int Menu()
+{
+    int choice;
+    cout << "----- MENU -----"      << endl
+         << "[1] Craft an Item"     << endl
+         << "[2] Drop an Item"      << endl
+         << "[3] Show Inventory"    << endl
+         << "[4] Show Item ID's"    << endl
+         << "[5] Undo"              << endl
+         << "[0] EXIT"              << endl;
+    cout << "Your choice: ";
+    cin >> choice;
+    return choice;
+}
+
+void showInventory(vector<Item> inventory)
+{
+    for (int i = 0; i < inventory.size(); i++)
+    {
+        cout << "Name: " << inventory[i].getName() << endl
+             << "Rarity: " << inventory[i].getRarity() << endl
+             << "Quantity: " << inventory[i].getQuantity() << endl;
+    }
+}
+
+void dropItem(vector<Item>& inventory)
+{
+
+}
