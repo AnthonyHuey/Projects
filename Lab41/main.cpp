@@ -39,7 +39,7 @@ int Menu(); // display for the menu
 int hashItem(string);
 void showItem(vector<Item>);
 void showHash(map<int, list<string>>);
-Item craftItem(int);
+Item craftItem(map<int, list<string>>);
 void displayQueue(queue <int>);
 void dropItem(vector<Item>&);
 
@@ -78,7 +78,8 @@ int main()
         switch (choice)
         {
             case 1: // CRAFT/ADD - TODO, will use a "crafting" QUEUE to add items over time.
-                
+                showHash(item_hash);
+                inventory.push_back(craftItem(item_hash));
                 break;
             case 2: // DROP/DELETE - TODO, I'll make this with the QUEUE or STACK
                 cout << "coming soon" << endl;
@@ -86,10 +87,7 @@ int main()
             case 3: // Display Items
                 showItem(inventory);
                 break;
-            case 4: // DISPLAY ID - 
-                showHash(item_hash);
-                break;
-            case 5: // UNDO - TODO, will do later when i make the stack.
+            case 4: // UNDO - TODO, will do later when i make the stack.
                 cout << "coming soon" << endl;
                 break;
             case 0:
@@ -118,8 +116,7 @@ int Menu()
          << "[1] Craft an Item"     << endl
          << "[2] Drop an Item"      << endl
          << "[3] Show Inventory"    << endl
-         << "[4] Show Item ID's"    << endl
-         << "[5] Undo"              << endl
+         << "[4] Undo"              << endl
          << "[0] EXIT"              << endl;
     cout << "Your choice: ";
     cin >> choice;
@@ -159,9 +156,13 @@ void showHash(map<int, list<string>> items)
 
 }
 
-Item craftItem(int ID)
+Item craftItem(map<int, list<string>>)
 {
-
+    int choice;
+    cout << "Enter the ID of the item you wish to craft: "
+    cin >> choice;
+    Item cItem = {}
+    
 }
 
 void displayQueue(queue <int> craft)
