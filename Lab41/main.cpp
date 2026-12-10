@@ -39,6 +39,8 @@ int Menu(); // display for the menu
 int hashItem(string);
 void showItem(vector<Item>);
 void showHash(map<int, list<string>>);
+Item craftItem(int);
+void displayQueue(queue <int>);
 void dropItem(vector<Item>&);
 
 
@@ -58,23 +60,25 @@ int main()
     for (int i = 0; i < SLOTS; i++ ) // fill the inventory with "SLOTS" amount of items
         inventory.push_back(Item(names[rand() % N_MAX], rare[rand() % R_MAX], 
                                                      rand() % Q_MAX + 1));
-    map <int, list<string>> item_hash;
-    
+
+    map <int, list<string>> item_hash; // gen the item hash, we'll use this for adding new/ removing items later
     for (int i = 0; i < names.size(); i++)
     {
         int ID = hashItem(names[i]);
         item_hash[ID].push_back(names[i]);
     }
+    queue <int> craft; // takes item id,
     
 
     int choice = 1;
+    int time = 0; // simulate time for a crafting queue
     while (choice != 0)
     {
         choice =  Menu();
         switch (choice)
         {
             case 1: // CRAFT/ADD - TODO, will use a "crafting" QUEUE to add items over time.
-                cout << "coming soon" << endl;
+                
                 break;
             case 2: // DROP/DELETE - TODO, I'll make this with the QUEUE or STACK
                 cout << "coming soon" << endl;
@@ -82,7 +86,7 @@ int main()
             case 3: // Display Items
                 showItem(inventory);
                 break;
-            case 4: // DISPLAY ID - TODO, when i set up the hash ID i can do this.
+            case 4: // DISPLAY ID - 
                 showHash(item_hash);
                 break;
             case 5: // UNDO - TODO, will do later when i make the stack.
@@ -94,7 +98,7 @@ int main()
             default:
                 cout << "Invalid" << endl;
         }
-        
+        time++
     }
 
 /*
@@ -122,6 +126,16 @@ int Menu()
     return choice;
 }
 
+int hashItem(string value)
+{
+        int total = 0;
+    for (int i = 0; i < value.size(); i++)
+    {
+        total += (int) value[i] % 27;
+    }
+    return total;
+}
+
 void showItem(vector<Item> inventory)
 {
     for (int i = 0; i < inventory.size(); i++)
@@ -130,11 +144,6 @@ void showItem(vector<Item> inventory)
              << "Rarity: " << inventory[i].getRarity() << endl
              << "Quantity: " << inventory[i].getQuantity() << endl;
     }
-}
-
-void dropItem(vector<Item>& inventory)
-{
-
 }
 
 void showHash(map<int, list<string>> items)
@@ -150,14 +159,19 @@ void showHash(map<int, list<string>> items)
 
 }
 
-int hashItem(string value)
+Item craftItem(int ID)
 {
-        int total = 0;
-    for (int i = 0; i < value.size(); i++)
-    {
-        total += (int) value[i] % 27;
-    }
-    return total;
+
+}
+
+void displayQueue(queue <int> craft)
+{
+
+}
+
+void dropItem(vector<Item>& inventory)
+{
+
 }
 
 
