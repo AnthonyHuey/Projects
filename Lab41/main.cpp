@@ -68,9 +68,16 @@ int main()
     queue <int> craft; // takes item id,
 
     int choice = 1;
-    int time = 0; // simulate time for a crafting queue
     while (choice != 0)
     {
+        if (!craft.empty()) // if items are in queue, create them then pop.
+        {
+            inventory.push_back(craftItem(item_hash, craft.front()));
+            craft.pop();
+            if (!craft.empty())
+                displayQueue(craft, item_hash);
+        }
+
         choice =  Menu();
         switch (choice)
         {
@@ -106,12 +113,6 @@ int main()
             default:
                 cout << "Invalid" << endl;
         }
-        if (!craft.empty()) // if items are in queue, create them then pop.
-        {
-            inventory.push_back(craftItem(item_hash, craft.front()));
-            craft.pop();
-        }
-        time++;
     }
 
 /*
@@ -184,7 +185,14 @@ Item craftItem(map<int, vector<string>> items, int ID)
 
 void displayQueue(queue<int> craft, map<int, vector<string>> items)
 {
-
+    cout << "Crafting Queue" << endl;
+    int total = craft.size();
+    for (int i = 0; i < total; i++)
+    {
+        cout << " [" << craft.front() << "] "
+             << items.at(craft.front())[0] << endl;
+        craft.pop();
+    }
 }
 
 void dropItem(vector<Item>& inventory)
