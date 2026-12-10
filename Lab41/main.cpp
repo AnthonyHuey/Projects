@@ -38,30 +38,29 @@ class Item
 int Menu(); // display for the menu
 int hashItem(string);
 void showItem(vector<Item>);
-void showHash(map<int, list<string>>);
-Item craftItem(map<int, list<string>>);
+void showHash(map<int, vector<string>>);
+Item craftItem(map<int, vector<string>>);
 void displayQueue(queue <int>);
 void dropItem(vector<Item>&);
 
 
 
 const int N_MAX = 20, R_MAX = 4, Q_MAX = 50, SLOTS = 25;
+const vector <string> names = {"Assembler", "Constructor", "Foundry", "Drill", 
+    "Smelter", "Centrifuge", "Boiler", "Furnace", "Pumpjack", "Refinery", 
+    "Pump", "Accumulator", "Substation", "Radar", "Turret", "Lab", "Roboport",
+    "Inserter", "Tank", "Turbine"};
+const vector <string> rare = {"Common", "Uncommon", "Rare", "Legendary"};
 
 int main()
 {
     srand(time(0));
-    vector <string> names = {"Assembler", "Constructor", "Foundry", "Drill", 
-    "Smelter", "Centrifuge", "Boiler", "Furnace", "Pumpjack", "Refinery", 
-    "Pump", "Accumulator", "Substation", "Radar", "Turret", "Lab", "Roboport",
-    "Inserter", "Tank", "Turbine"};
-    vector <string> rare = {"Common", "Uncommon", "Rare", "Legendary"};
-
     vector <Item> inventory; // this currently stores Items, might change this to the hash ID's later, works for now.
     for (int i = 0; i < SLOTS; i++ ) // fill the inventory with "SLOTS" amount of items
         inventory.push_back(Item(names[rand() % N_MAX], rare[rand() % R_MAX], 
                                                      rand() % Q_MAX + 1));
 
-    map <int, list<string>> item_hash; // gen the item hash, we'll use this for adding new/ removing items later
+    map <int, vector<string>> item_hash; // gen the item hash, we'll use this for adding new/ removing items later
     for (int i = 0; i < names.size(); i++)
     {
         int ID = hashItem(names[i]);
@@ -69,6 +68,8 @@ int main()
     }
     queue <int> craft; // takes item id,
     
+    //string name = item_hash.find(40);
+    //cout << name << endl;
 
     int choice = 1;
     int time = 0; // simulate time for a crafting queue
@@ -79,7 +80,7 @@ int main()
         {
             case 1: // CRAFT/ADD - TODO, will use a "crafting" QUEUE to add items over time.
                 showHash(item_hash);
-                inventory.push_back(craftItem(item_hash));
+                //inventory.push_back(craftItem(item_hash));
                 break;
             case 2: // DROP/DELETE - TODO, I'll make this with the QUEUE or STACK
                 cout << "coming soon" << endl;
@@ -96,7 +97,7 @@ int main()
             default:
                 cout << "Invalid" << endl;
         }
-        time++
+        time++;
     }
 
 /*
@@ -143,7 +144,7 @@ void showItem(vector<Item> inventory)
     }
 }
 
-void showHash(map<int, list<string>> items)
+void showHash(map<int, vector<string>> items)
 {
     cout << "[ID] ITEM " << endl;
     for (const auto& i : items)
@@ -156,15 +157,17 @@ void showHash(map<int, list<string>> items)
 
 }
 
-Item craftItem(map<int, list<string>>)
+/*
+Item craftItem(map<int, list<string>> items)
 {
     int choice;
-    cout << "Enter the ID of the item you wish to craft: "
+    cout << "Enter the ID of the item you wish to craft: ";
     cin >> choice;
-    Item cItem = {}
     
+    Item cItem = { items[choice], rare[rand() % R_MAX], 1 ;}
+    return cItem;
 }
-
+*/
 void displayQueue(queue <int> craft)
 {
 
