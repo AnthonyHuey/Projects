@@ -34,8 +34,11 @@ class Item
 };
 
 int Menu(); // display for the menu
-void showInventory(vector<Item>);
+int hashItem(string);
+void showItem(vector<Item>);
 void dropItem(vector<Item>&);
+
+
 
 const int N_MAX = 20, R_MAX = 4, Q_MAX = 50, SLOTS = 25;
 
@@ -48,12 +51,20 @@ int main()
     "Inserter", "Tank", "Turbine"};
     vector <string> rare = {"Common", "Uncommon", "Rare", "Legendary"};
 
-    map <int, Item> item_hash;
+    map <int, list<string>> item_hash;
     vector <Item> inventory; // this currently stores Items, might change this to the hash ID's later, works for now.
+    
 
     for (int i = 0; i < SLOTS; i++ ) // fill the inventory with "SLOTS" amount of items
         inventory.push_back(Item(names[rand() % N_MAX], rare[rand() % R_MAX], 
                                                      rand() % Q_MAX + 1));
+
+    for (int i = 0; i <inventory.size(); i++)
+    {
+        
+    }
+
+
     int choice = 1;
     while (choice != 0)
     {
@@ -67,7 +78,7 @@ int main()
                 cout << "coming soon" << endl;
                 break;
             case 3: // Display Items
-                showInventory(inventory);
+                showItem(inventory);
                 break;
             case 4: // DISPLAY ID - TODO, when i set up the hash ID i can do this.
                 cout << "coming soon" << endl;
@@ -109,7 +120,7 @@ int Menu()
     return choice;
 }
 
-void showInventory(vector<Item> inventory)
+void showItem(vector<Item> inventory)
 {
     for (int i = 0; i < inventory.size(); i++)
     {
@@ -122,4 +133,14 @@ void showInventory(vector<Item> inventory)
 void dropItem(vector<Item>& inventory)
 {
 
+}
+
+int hashItem(string value)
+{
+        int total = 0;
+    for (int i = 0; i < value.size(); i++)
+    {
+        total += (int) value[i];
+    }
+    return total;
 }
