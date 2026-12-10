@@ -7,6 +7,8 @@
 #include <iostream>
 #include <string>
 #include <map>
+#include <list>
+#include <queue>
 
 using namespace std;
 
@@ -51,17 +53,24 @@ int main()
     "Inserter", "Tank", "Turbine"};
     vector <string> rare = {"Common", "Uncommon", "Rare", "Legendary"};
 
-    map <int, list<string>> item_hash;
     vector <Item> inventory; // this currently stores Items, might change this to the hash ID's later, works for now.
-    
-
     for (int i = 0; i < SLOTS; i++ ) // fill the inventory with "SLOTS" amount of items
         inventory.push_back(Item(names[rand() % N_MAX], rare[rand() % R_MAX], 
                                                      rand() % Q_MAX + 1));
+ 
 
-    for (int i = 0; i <inventory.size(); i++)
+    map <int, list<string>> item_hash;
+    
+    for (int i = 0; i < names.size(); i++)
     {
-        
+        int ID = hashItem(names[i]);
+        item_hash[ID].push_back(names[i])
+    }
+    
+    for (const auto& i : item_hash)
+    {
+        cout << "Hash: " << i.first << endl;
+             //<< "Item: " << i.second << endl;
     }
 
 
