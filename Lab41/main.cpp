@@ -38,7 +38,7 @@ class Item
 int Menu(); // display for the menu
 int hashItem(string);
 void showItem(vector<Item>);
-void showHash(vector<Item>);
+void showHash(map<int, list<string>>);
 void dropItem(vector<Item>&);
 
 
@@ -83,7 +83,7 @@ int main()
                 showItem(inventory);
                 break;
             case 4: // DISPLAY ID - TODO, when i set up the hash ID i can do this.
-                cout << "coming soon" << endl;
+                showHash(item_hash);
                 break;
             case 5: // UNDO - TODO, will do later when i make the stack.
                 cout << "coming soon" << endl;
@@ -137,15 +137,17 @@ void dropItem(vector<Item>& inventory)
 
 }
 
-void showHash(vector<Item> inventory)
+void showHash(map<int, list<string>> items)
 {
-
-    for (const auto& i : )
+    cout << "[ID] ITEM " << endl;
+    for (const auto& i : items)
     {
-        cout << "Hash: " << i.first;
-        for (const auto& t : i.second)
-            cout << "Item: " << t << endl;
+        cout << "[" << i.first << "] ";
+        for (const auto& name : i.second)
+            cout << name << endl;
+
     }
+
 }
 
 int hashItem(string value)
