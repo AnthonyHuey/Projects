@@ -75,13 +75,21 @@ int main()
         switch (choice)
         {
             case 1: // CRAFT/ADD - TODO, will use a "crafting" QUEUE to add items over time.
+            {
                 int total;
-                showHash(item_hash);
-                cout << "How Many items do you want to craft: "
+                cout << "How Many items do you want to craft: ";
                 cin >> total;
-                for (int i = 0: i < total; i++)
+                showHash(item_hash);
+                cout << "Enter the ID of the items you want to craft: ";
+                for (int i = 0; i < total; i++)
+                {
+                    int ID = 0;
+                    cin >> ID;
+                    craft.push(ID);
+                }
                 //inventory.push_back(craftItem(item_hash));
                 break;
+            }
             case 2: // DROP/DELETE - TODO, I'll make this with the QUEUE or STACK
                 cout << "coming soon" << endl;
                 break;
@@ -163,7 +171,7 @@ queue<int> craftQueue(map<int, vector<string>> items)
     cout << "Enter the ID of the item you wish to craft: ";
     cin >> ID;
     int total;
-    cout << endl << "How many do you want to craft: "
+    cout << endl << "How many do you want to craft: ";
     cin >> total;
 
 
