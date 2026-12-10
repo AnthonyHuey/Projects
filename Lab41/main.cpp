@@ -38,6 +38,7 @@ class Item
 int Menu(); // display for the menu
 int hashItem(string);
 void showItem(vector<Item>);
+void showHash(vector<Item>);
 void dropItem(vector<Item>&);
 
 
@@ -57,22 +58,14 @@ int main()
     for (int i = 0; i < SLOTS; i++ ) // fill the inventory with "SLOTS" amount of items
         inventory.push_back(Item(names[rand() % N_MAX], rare[rand() % R_MAX], 
                                                      rand() % Q_MAX + 1));
- 
-
     map <int, list<string>> item_hash;
     
     for (int i = 0; i < names.size(); i++)
     {
         int ID = hashItem(names[i]);
-        item_hash[ID].push_back(names[i])
+        item_hash[ID].push_back(names[i]);
     }
     
-    for (const auto& i : item_hash)
-    {
-        cout << "Hash: " << i.first << endl;
-             //<< "Item: " << i.second << endl;
-    }
-
 
     int choice = 1;
     while (choice != 0)
@@ -144,12 +137,25 @@ void dropItem(vector<Item>& inventory)
 
 }
 
+void showHash(vector<Item> inventory)
+{
+
+    for (const auto& i : )
+    {
+        cout << "Hash: " << i.first;
+        for (const auto& t : i.second)
+            cout << "Item: " << t << endl;
+    }
+}
+
 int hashItem(string value)
 {
         int total = 0;
     for (int i = 0; i < value.size(); i++)
     {
-        total += (int) value[i];
+        total += (int) value[i] % 27;
     }
     return total;
 }
+
+
