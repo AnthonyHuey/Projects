@@ -91,20 +91,32 @@ int main()
                     int ID = 0;
                     cout << endl << "- ";
                     cin >> ID;
+                    if (ID ==)
                     craft.push(ID);
                     cout << "Added " << item_hash.at(ID)[0] << " to queue";
                 }
                 break;
             }
             case 2: // DROP/DELETE 
-                dropItem(inventory, floor);
+                if (!inventory.empty())
+                    dropItem(inventory, floor);
+                else
+                    cout << "Nothing to drop!" << endl;
                 break;
             case 3: // Pick up an item you dropped
-                inventory.push_back(pickItem(floor));
-                floor.pop();  
+                if (!floor.empty())
+                {
+                    inventory.push_back(pickItem(floor));
+                    floor.pop();  
+                }
+                else
+                    cout << "Nothing on the floor!" << endl;
                 break;
             case 4: // Display ITEMS
+            if (!inventory.empty())
                 showItem(inventory);
+            else
+                cout << "Inventory empty!" << endl;
                 break;
             case 5: // Display Queue
                 if (!craft.empty())
@@ -125,10 +137,6 @@ int main()
                 cout << "Invalid" << endl;
         }
     }
-/*
-        TO DO
-    - STACK, pick up items left on the floor
-*/
     return 0;
 }
 
