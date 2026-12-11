@@ -39,8 +39,8 @@ void showItem(vector<Item>);
 void showHash(map<int, vector<string>>);
 Item craftItem(map<int, vector<string>>, int);
 void displayQueue(queue<int>, map<int, vector<string>> items);
-void dropItem(vector<Item>&);
-
+void dropItem(vector<Item>&, stack<string>& floor);
+void showFloor(stack<string>);
 
 
 const int N_MAX = 20, R_MAX = 4, Q_MAX = 50, SLOTS = 25;
@@ -65,7 +65,7 @@ int main()
         item_hash[ID].push_back(names[i]);
     }
     queue <int> craft; // takes item id,
-    stack <int> floor; // tracks items left on the floor.
+    stack <string> floor; // tracks items left on the floor.
     int choice = 1;
     while (choice != 0)
     {
@@ -74,7 +74,7 @@ int main()
             inventory.push_back(craftItem(item_hash, craft.front()));
             craft.pop();
         }
-
+ 
         choice =  Menu();
         switch (choice)
         {
@@ -96,7 +96,7 @@ int main()
                 break;
             }
             case 2: // DROP/DELETE 
-                cout << "coming soon" << endl;
+                dropItem(inventory, floor);
                 break;
             case 3: // Pick up an item you dropped
                 
@@ -109,6 +109,12 @@ int main()
                     displayQueue(craft, item_hash);
                 else
                     cout << "Nothing in queue!" << endl;
+                break;
+            case 6: // check floor
+                if (!floor.empty)
+                    showFloor(floor);
+                else 
+                    cout << "Floor is empty!" << endl;
                 break;
             case 0: // EXIT
                 cout << "Goodbye!";
@@ -197,9 +203,17 @@ void displayQueue(queue<int> craft, map<int, vector<string>> items)
     }
 }
 // delete/Place an item on the floor
-void dropItem(vector<Item>& inventory)
+void dropItem(vector<Item>& inventory, stack<string>& floor)
 {
-
+    floor.push(hashItem(inventory.back().getName())); // strangest statement i've ever made
+    cout << "Placed " << inventory.back().getName() << " on the ground" << endl;
+}
+// show the items on the floor
+void showFloor(stack<string> floor)
+{
+    cout << "Placed Items" << endl;
+    for (const auto& f : floor)
+        cout << f << endl;
 }
 
 
