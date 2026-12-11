@@ -89,11 +89,19 @@ int main()
                 for (int i = 0; i < total; i++)
                 {
                     int ID = 0;
-                    cout << endl << "- ";
+                    cout << endl << "Item " << i + 1 << ": ";
                     cin >> ID;
-                    if (ID ==)
-                    craft.push(ID);
-                    cout << "Added " << item_hash.at(ID)[0] << " to queue";
+                    auto it = item_hash.find(ID);
+                    if (it != item_hash.end())
+                    {
+                        craft.push(ID);
+                        cout << "Added " << item_hash.at(ID)[0] << " to queue";
+                    }
+                    else
+                    {
+                        cout << "Invalid ID!" << endl;
+                        i--;
+                    }
                 }
                 break;
             }
