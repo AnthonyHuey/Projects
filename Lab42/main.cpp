@@ -1,13 +1,12 @@
 // Anthony Huey - 12/9/2026 - COSMC 210 - Lab 40 Practical
 // item inventory
-//  Hash
-//  Queue
 #include <vector>
 #include <map>
 #include <iostream>
 #include <string>
 #include <map>
 #include <queue>
+#include <stack>
 
 using namespace std;
 
@@ -66,7 +65,7 @@ int main()
         item_hash[ID].push_back(names[i]);
     }
     queue <int> craft; // takes item id,
-
+    stack <int> floor; // tracks items left on the floor.
     int choice = 1;
     while (choice != 0)
     {
@@ -96,14 +95,14 @@ int main()
                 }
                 break;
             }
-            case 2: // DROP/DELETE - TODO, I'll make this with the QUEUE or STACK
+            case 2: // DROP/DELETE 
                 cout << "coming soon" << endl;
                 break;
-            case 3: // Display ITEMS
+            case 3: // Pick up an item you dropped
+                
+                break;
+            case 4: // Display ITEMS
                 showItem(inventory);
-                break;
-            case 4: // UNDO - TODO, will do later when i make the stack.
-                cout << "coming soon" << endl;
                 break;
             case 5: // Display Queue
                 if (!craft.empty())
@@ -111,19 +110,16 @@ int main()
                 else
                     cout << "Nothing in queue!" << endl;
                 break;
-            case 0:
+            case 0: // EXIT
                 cout << "Goodbye!";
                 break;
             default:
                 cout << "Invalid" << endl;
         }
     }
-
 /*
         TO DO
-    - HASH ID, and then a func to display them.
-    - QUEUE, for Crafting/adding items
-    - STACK, to undo
+    - STACK, pick up items left on the floor
     - clean up the inventory display and or combine it with the ID display
 */
     return 0;
@@ -135,8 +131,8 @@ int Menu()
     cout << "----- MENU -----"              << endl
          << "[1] Add Item to crafting queue"<< endl
          << "[2] Drop an Item"              << endl
-         << "[3] Show Inventory"            << endl
-         << "[4] Undo"                      << endl
+         << "[3] Pick up Item"              << endl
+         << "[4] Show Inventory"            << endl
          << "[5] Display crafting queue"    << endl
          << "[0] EXIT"                      << endl;
     cout << "Your choice: ";
@@ -200,7 +196,7 @@ void displayQueue(queue<int> craft, map<int, vector<string>> items)
         craft.pop();
     }
 }
-
+// delete/Place an item on the floor
 void dropItem(vector<Item>& inventory)
 {
 
