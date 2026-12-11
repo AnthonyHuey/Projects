@@ -40,9 +40,9 @@ void showItem(vector<Item>);
 void showHash(map<int, vector<string>>);
 Item craftItem(map<int, vector<string>>, int);
 void displayQueue(queue<int>, map<int, vector<string>> items);
-void dropItem(vector<Item>&, stack<string>& floor);
-void showFloor(stack<string>);
-Item pickItem(stack<string>);
+void dropItem(vector<Item>&, stack<Item>& floor);
+void showFloor(stack<Item>);
+Item pickItem(stack<Item>);
 
 const int N_MAX = 20, R_MAX = 4, Q_MAX = 50, SLOTS = 25;
 const vector <string> names = {"Assembler", "Constructor", "Foundry", "Drill", 
@@ -66,7 +66,7 @@ int main()
         item_hash[ID].push_back(names[i]);
     }
     queue <int> craft; // takes item id,
-    stack <string> floor; // tracks items left on the floor.
+    stack <Item> floor; // tracks items left on the floor.
     int choice = 1;
     while (choice != 0)
     {
@@ -100,7 +100,8 @@ int main()
                 dropItem(inventory, floor);
                 break;
             case 3: // Pick up an item you dropped
-                
+                inventory.push_back(pickItem(floor));
+                floor.pop();  
                 break;
             case 4: // Display ITEMS
                 showItem(inventory);
@@ -127,7 +128,6 @@ int main()
 /*
         TO DO
     - STACK, pick up items left on the floor
-    - clean up the inventory display and or combine it with the ID display
 */
     return 0;
 }
@@ -206,22 +206,30 @@ void displayQueue(queue<int> craft, map<int, vector<string>> items)
     }
 }
 // delete/Place an item on the floor
-void dropItem(vector<Item>& inventory, stack<string>& floor)
+void dropItem(vector<Item>& inventory, stack<Item>& floor)
 {
-    floor.push(inventory.back().getName()); // strangest statement i've ever made
+    floor.push(inventory.back());
     cout << "Placed " << inventory.back().getName() << " on the ground" << endl;
     inventory.pop_back();
 }
 // show the items on the floor
-void showFloor(stack<string> floor)
+void showFloor(stack<Item> floor)
 {
     cout << "Placed Items" << endl;
-    for (int i = 0; i < floor.size(); i++)
+    int size = floor.size();
+    for (int i = 0; i < size; i++)
     {
-        cout << floor.top() << " ";
+        cout << floor.top().getName() << " ";
         floor.pop();
     }
     cout << endl;
+}
+
+Item pickItem(stack<Item> floor)
+{
+    cout << "Picked up " << floor.top().getName() << " from the floor" << endl;
+    Item fItem = {floor.top()};
+    return fItem;
 }
 
 
