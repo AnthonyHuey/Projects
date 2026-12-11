@@ -7,6 +7,7 @@
 #include <map>
 #include <queue>
 #include <stack>
+#include <iomanip>
 
 using namespace std;
 
@@ -41,7 +42,7 @@ Item craftItem(map<int, vector<string>>, int);
 void displayQueue(queue<int>, map<int, vector<string>> items);
 void dropItem(vector<Item>&, stack<string>& floor);
 void showFloor(stack<string>);
-
+Item pickItem(stack<string>);
 
 const int N_MAX = 20, R_MAX = 4, Q_MAX = 50, SLOTS = 25;
 const vector <string> names = {"Assembler", "Constructor", "Foundry", "Drill", 
@@ -111,7 +112,7 @@ int main()
                     cout << "Nothing in queue!" << endl;
                 break;
             case 6: // check floor
-                if (!floor.empty)
+                if (!floor.empty())
                     showFloor(floor);
                 else 
                     cout << "Floor is empty!" << endl;
@@ -158,11 +159,12 @@ int hashItem(string value)
 // shows all the items, their quantity and rarity
 void showItem(vector<Item> inventory)
 {
+    cout << "Name\t\tRarity\t\tQuantity" << endl;
     for (int i = 0; i < inventory.size(); i++)
     {
-        cout << "Name: " << inventory[i].getName() << endl
-             << "Rarity: " << inventory[i].getRarity() << endl
-             << "Quantity: " << inventory[i].getQuantity() << endl;
+        cout << inventory[i].getName() << "\t\t"
+             << inventory[i].getRarity() <<  "\t\t"
+             << inventory[i].getQuantity() << endl;
     }
 }
 // for showing the item ID's before the crafting queue ask for them
@@ -205,15 +207,20 @@ void displayQueue(queue<int> craft, map<int, vector<string>> items)
 // delete/Place an item on the floor
 void dropItem(vector<Item>& inventory, stack<string>& floor)
 {
-    floor.push(hashItem(inventory.back().getName())); // strangest statement i've ever made
+    floor.push(inventory.back().getName()); // strangest statement i've ever made
     cout << "Placed " << inventory.back().getName() << " on the ground" << endl;
+    inventory.pop_back();
 }
 // show the items on the floor
 void showFloor(stack<string> floor)
 {
     cout << "Placed Items" << endl;
-    for (const auto& f : floor)
-        cout << f << endl;
+    for (int i = 0; i < floor.size(); i++)
+    {
+        cout << floor.top() << " ";
+        floor.pop();
+    }
+    cout << endl;
 }
 
 
