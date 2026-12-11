@@ -157,6 +157,7 @@ int Menu()
          << "[3] Pick up Item"              << endl
          << "[4] Show Inventory"            << endl
          << "[5] Display crafting queue"    << endl
+         << "[6] Display Items on floor"    << endl
          << "[0] EXIT"                      << endl;
     cout << "Your choice: ";
     cin >> choice;
