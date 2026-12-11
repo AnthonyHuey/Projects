@@ -159,12 +159,13 @@ int hashItem(string value)
 // shows all the items, their quantity and rarity
 void showItem(vector<Item> inventory)
 {
-    cout << "Name\t\tRarity\t\tQuantity" << endl;
+    cout << left; 
+    cout << setw(12) << "Name" << setw(12) << "Rarity"<< setw(12) << "Quantity" << endl;
     for (int i = 0; i < inventory.size(); i++)
     {
-        cout << inventory[i].getName() << "\t\t"
-             << inventory[i].getRarity() <<  "\t\t"
-             << inventory[i].getQuantity() << endl;
+        cout << setw(12) << inventory[i].getName() 
+             << setw(12) << inventory[i].getRarity()  
+             << setw(12) << inventory[i].getQuantity() << endl;
     }
 }
 // for showing the item ID's before the crafting queue ask for them
